@@ -44,24 +44,22 @@
   }
 
   $('menubar').innerHTML = `<svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="#111113"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><i></i><img src="assets/icon.png?v=2" alt="" width="19" height="19">${line('M3 9a14 14 0 0 1 18 0M6.5 13a9 9 0 0 1 11 0M10 17a4 4 0 0 1 4 0', 15)}<svg width="25" height="13" viewBox="0 0 25 13"><rect x=".7" y=".7" width="21" height="11.6" rx="3.4" fill="none" stroke="#111113" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15" height="7.8" rx="2" fill="#111113"/><path d="M23.4 4.5v4" stroke="#111113" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sat 9:41</span>`;
-  const places = [['Recents', 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18'], ['Applications', 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z'], ['Desktop', 'M3 5h18v12H3zM9 21h6'], ['Documents', 'M6 3h8l4 4v14H6z'], ['Downloads', 'M12 7v9M8 12l4 4 4-4M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20']];
-  $('side').innerHTML = `<div class="lights"><i></i><i></i><i></i></div><em>Favorites</em>${places.map(([n, d]) => `<span class="${n === 'Documents' ? 'on' : ''}">${line(d)}${n}</span>`).join('')}<em>Locations</em><span>${line('M4 6h16v12H4zM8 14h.01')}Macintosh HD</span>`;
+  const places = [['Recents', 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18'], ['Applications', 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z'], ['Desktop', 'M3 5h18v12H3zM9 21h6'], ['Downloads', 'M12 7v9M8 12l4 4 4-4M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20'], ['Decay', 'M7 4h10M7 20h10M8.5 4c0 5 7 5 7 8s-7 3-7 8M15.5 4c0 5-7 5-7 8s7 3 7 8']];
+  $('side').innerHTML = `<div class="lights"><i></i><i></i><i></i></div><em>Favorites</em>${places.map(([n, d]) => `<span class="${n === 'Decay' ? 'on' : ''}">${line(d)}${n}</span>`).join('')}<em>Locations</em><span>${line('M4 6h16v12H4zM8 14h.01')}Macintosh HD</span>`;
   $('tools').innerHTML = line('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z') + line('M12 3v12M8 7l4-4 4 4M6 12v8h12v-8') + line('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4');
   $('dock').innerHTML = dockIcons();
 
   // ---------- the example (sizes are examples) ----------
-  const scene = { result: 'photo-100kb.jpg', before: '2.4 MB', after: '96 KB', pick: 2,
-    wheel: [['JPG', 'Convert'], ['PDF', 'Convert'], ['100 KB', 'Fit under'], ['1 MB', 'Fit under'], ['WebP', 'Convert'], ['50 KB', 'Fit under'], ['Compress', 'Edit'], ['More', 'All 61']] };
-  const folders = [['IDs', 'folder'], ['Certificates', 'folder'], ['Portfolio', 'folder'], ['Offers', 'folder']].map(([name, kind]) => ({ name, kind }));
-  const others = [['resume.pdf', '186 KB', 'PDF'], ['cover-letter.docx', '42 KB', 'DOCX'], ['marksheet.pdf', '1.1 MB', 'PDF'], ['intro.mov', '48 MB', 'video'], ['signature.jpg', '320 KB', 'face'], ['salary.xlsx', '18 KB', 'XLSX'], ['samples.zip', '12 MB', 'ZIP']].map(([name, size, kind]) => ({ name, size, kind }));
-  const original = { name: 'photo.png', size: scene.before, kind: 'photo' };
-  const made = { name: scene.result, size: scene.after, kind: 'photo' };
+  const scene = { result: 'screenshot.png', before: '2.4 MB', after: 'freed', pick: 2,
+    wheel: [['30 min', 'Lifetime'], ['1 hour', 'Lifetime'], ['1 day', 'Lifetime'], ['1 week', 'Lifetime'], ['Custom', 'Pick a date'], ['Pin', 'Keep forever'], ['Trash now', 'Skip timer'], ['More', 'Settings']] };
+  const files = [['invoice-march.pdf', '2h left', 'PDF'], ['teaser-final-v2.mp4', '3d left', 'video'], ['signature.jpg', 'pinned', 'face'], ['notes.txt', '6d left', 'TXT'], ['backup.xlsx', '12h left', 'XLSX'], ['resume-old.pdf', '30m left', 'PDF'], ['cover-letter.docx', '1d left', 'DOCX'], ['samples.zip', '5h left', 'ZIP'], ['photo.png', '9m left', 'photo'], ['scan-2019.pdf', '1w left', 'PDF'], ['archive-old.zip', '2w left', 'ZIP']].map(([name, size, kind]) => ({ name, size, kind }));
+  const original = { name: 'screenshot.png', size: scene.before, kind: 'photo' };
 
   const captions = [
-    ['Drag a file to the corner', 'This photo is too big for the application form.'],
-    ['The circle opens', 'It shows what the file can become.'],
-    ['Drop it on 100 KB', 'Zlurp shrinks it, right on your Mac.'],
-    ['Done', 'The new file sits next to the original. Open it, find it, copy it or undo.'],
+    ['Drag a file to the corner', 'Anything in your Decay folder is on the clock.'],
+    ['Pick how long it lives', 'Thirty minutes, a day, a week. You decide once.'],
+    ['Drop it on 1 day', 'Decay counts it down, right on your Mac.'],
+    ['Gone, storage back', 'The file moved to the Trash. The space is yours again.'],
   ];
 
   const layouts = {
@@ -85,10 +83,8 @@
     place(finder, layout.finder[0], layout.finder[1]);
     finder.style.width = layout.finder[2] + 'px'; finder.style.height = layout.finder[3] + 'px';
     finder.style.gridTemplateColumns = `${layout.side}px 1fr`;
-    // The photo comes last, so the new copy lands right beside it.
-    list = [...folders.slice(0, wide ? 4 : 2), ...others.slice(0, wide ? 6 : 4), original, made];
-    if (wide) list.splice(4, 0, others[6]);
-    if (!wide) list = [...folders.slice(0, 3), ...others.slice(0, 4), original, made];
+    // Every file carries its remaining time under its name; the dragged screenshot sits last.
+    list = wide ? [...files, original] : [...files.slice(0, 6), original];
     source = list.indexOf(original);
     $('files').innerHTML = list.map((f, i) => { const [x, y] = slot(i); return `<div class="file" style="left:${x}px;top:${y}px"><div class="art">${art[f.kind]}</div><span>${f.name}</span><small>${f.size || ''}</small></div>`; }).join('');
     place($('mascot'), layout.mascot[0] - 32, layout.mascot[1] - 32);
@@ -178,20 +174,21 @@
 
     show($('progress'), part(work, .2, .4) * (1 - part(done, 0, .35)));
     icon($('progress').querySelector('.mface'), 60, gulp(work * 14));
-    $('progName').textContent = original.name;
-    $('barFill').style.width = part(work, .3, 1) * 100 + '%';
+    const left = 1 - part(work, .3, 1), mins = Math.max(1, Math.ceil(left * 24 * 60)), hh = Math.floor(mins / 60), mm = mins % 60;
+    $('progName').textContent = original.name + ' · ' + (hh ? hh + 'h ' : '') + mm + 'm left';
+    $('barFill').style.width = left * 100 + '%';
     show($('done'), part(done, .35, 1));
     icon($('done').querySelector('.mface'), 60);
     $('doneName').textContent = scene.result;
     $('oldSize').textContent = scene.before; $('newSize').textContent = scene.after;
-    $('copy').textContent = click > .55 ? 'Copied' : 'Copy';
+    $('copy').textContent = click > .55 ? 'Undone' : 'Undo';
     $('copy').classList.toggle('pressed', click > .55);
 
+    // The expired file fades out of the folder; nothing new appears in its place.
     const els = $('files').children;
     els[source].classList.toggle('sel', reach > .95 && done < .5);
-    const copyEl = els[source + 1];
-    copyEl.style.opacity = done; copyEl.style.transform = `scale(${.7 + .3 * done})`;
-    copyEl.classList.toggle('new', done > .5);
+    els[source].style.opacity = 1 - done;
+    els[source].style.transform = `scale(${1 - .25 * done})`;
 
     const step = t >= k.done[0] ? 3 : t >= k.aim[0] ? 2 : t >= k.open[0] + .02 ? 1 : 0;
     if ($('capTitle').textContent !== captions[step][0]) { $('capTitle').textContent = captions[step][0]; $('capText').textContent = captions[step][1]; }
@@ -266,5 +263,5 @@
   addEventListener('load', () => { shownAt = null; tick(); });
   build(); tick();
   // Lets a test draw any moment.
-  window.zlurpStory = { render, state: () => ({ y: Math.round(scrollY), folded, shown: +(shownAt ?? 0).toFixed(3), height: story.offsetHeight }) };
+  window.decayStory = { render, state: () => ({ y: Math.round(scrollY), folded, shown: +(shownAt ?? 0).toFixed(3), height: story.offsetHeight }) };
 })();

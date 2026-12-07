@@ -212,3 +212,10 @@ html:has(.theatre[open]){overflow:hidden}
 @keyframes early-fill{from{background:rgba(255,255,255,.32);transform:scaleY(.4)}}
 @media (max-width:640px){.early{flex-wrap:wrap;max-width:420px;padding:20px 22px;gap:16px}.early>div:first-child{flex:1 1 100%}.early-bar{gap:2px}.early-bar i{width:4px;height:28px}.early-count b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.early em,.early-bar i.on{animation:none}}
+
+/* Decay additions */
+.guides span{display:block;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}
+.plans.single{grid-template-columns:1fr;max-width:400px}
+.rise{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
