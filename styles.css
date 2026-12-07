@@ -222,20 +222,30 @@ html:has(.theatre[open]){overflow:hidden}
 
 /* Decay story: browser + Save As sheet */
 .safari{position:absolute;border-radius:16px;background:#fff;border:1px solid var(--hair);box-shadow:0 24px 60px rgba(0,0,0,.16);overflow:hidden}
-.safari .stbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F5F5F7;border-bottom:1px solid var(--hair)}
+.safari .stbar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#F5F5F7;border-bottom:1px solid var(--hair)}
 .safari .lights{display:flex;gap:6px}.safari .lights i{width:11px;height:11px;border-radius:50%}
 .safari .lights i:nth-child(1){background:#FF5F57}.safari .lights i:nth-child(2){background:#FEBC2E}.safari .lights i:nth-child(3){background:#28C840}
+.safari .sarrows{display:flex;gap:2px;color:#8A8A93}
 .safari .urlpill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#E9E9EE;border-radius:8px;padding:6px 12px;font-size:12.5px;color:#3A3A3F}
+.safari .stools{display:flex;color:#8A8A93}
 .safari .dlpill{display:flex;align-items:center}
-.safari .spage{padding:34px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.safari .sphoto svg{width:180px;height:129px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
-.safari .spage strong{font-size:14px}
-.safari .spage small{font-size:12px;color:#6B6B73}
-.safari .sbtn{margin-top:8px;background:#0A6CF0;color:#fff;font-size:13px;font-weight:600;padding:7px 22px;border-radius:8px}
-.safari .dlpop{position:absolute;top:52px;right:12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:8px 12px;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.safari .sweb{position:absolute;inset:41px 0 0;overflow:hidden;background:#fff}
+.safari .snav{display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:1px solid #EFEFf2;font-size:12.5px;color:#3A3A3F}
+.safari .snav b{font-size:15px;letter-spacing:-.02em}
+.safari .snav i{flex:1}
+.safari .snav .sjoin{background:#111113;color:#fff;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:600}
+.safari .sbody{display:grid;grid-template-columns:1fr 190px;gap:18px;padding:18px 20px}
+.safari .sphoto svg{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 8px 22px rgba(20,16,40,.18)}
+.safari .smeta{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.safari .smeta strong{font-size:15px;letter-spacing:-.01em}
+.safari .smeta .sby{font-size:12px;color:#6B6B73}
+.safari .smeta small{font-size:11.5px;color:#8A8A93}
+.safari .sbtn{margin:6px 0;background:#0A6CF0;color:#fff;font-size:13px;font-weight:600;padding:8px 0;border-radius:9px;text-align:center}
+.safari .dlpop{position:absolute;top:52px;right:12px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:8px 12px;box-shadow:0 10px 26px rgba(0,0,0,.14);z-index:3}
 .safari .dlpop i svg{width:34px;height:24px;border-radius:4px;display:block}
 .safari .dlpop b{display:block;font-size:12px}
 .safari .dlpop span{font-size:11px;color:#6B6B73}
+.safari .sdim{position:absolute;inset:0;background:#111113;opacity:0;pointer-events:none;z-index:2}
 .saveas{position:absolute;border-radius:12px;background:#F4F4F6;border:1px solid #D6D6DB;box-shadow:0 30px 70px rgba(0,0,0,.3);transform-origin:top center;padding:14px 16px;font-size:12.5px;opacity:0;visibility:hidden}
 .saveas .sfield{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .saveas .sfield b{width:64px;text-align:right;font-weight:600;color:#3A3A3F}
