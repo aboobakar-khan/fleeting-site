@@ -1,5 +1,7 @@
 // The first screen shows the whole Mac. Scrolling brings it forward and plays the story:
 // everything is a function of the scroll position (0…1), so scrolling back plays it backwards.
+// The story: a file finishes downloading, the Save dialog picks the Decay folder, the folder's
+// timer wheel opens on the new file, a lifetime is chosen, and later the file expires to the Trash.
 (() => {
   const $ = id => document.getElementById(id);
   const story = document.querySelector('.story'), stage = $('stage'), desk = $('desk');
@@ -21,24 +23,15 @@
     const ticks = Array.from({ length: 48 }, (_, n) => `<path d="M50 ${n % 4 ? 17.5 : 16}V${n % 4 ? 20.5 : 22.5}" transform="rotate(${n * 7.5} 50 50)"/>`).join('');
     const teeth = (r1, r2, count, width) => Array.from({ length: count }, (_, n) => `<rect x="${50 - width / 2}" y="${50 - r2}" width="${width}" height="${r2 - r1 + 2}" rx="1.4" transform="rotate(${n * 360 / count} 50 50)"/>`).join('');
     return [
-      // Files
       tile('dFiles', '#F7FAFD', '#D8E2EE', `<path d="M17 33a6 6 0 0 1 6-6h17l7 7h30a6 6 0 0 1 6 6v6H17Z" fill="#2F8FE0"/><rect x="17" y="39" width="66" height="38" rx="6" fill="url(#dFolder)" filter="drop-shadow(0 -1px 1.5px rgba(0,40,90,.25))"/><path d="M19 41.5h62" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>`, grad('dFolder', '#8CD6FF', '#3FA3EE')),
-      // Browser
       tile('dWeb', '#FFFFFF', '#DEE3EA', `<circle cx="50" cy="50" r="38" fill="url(#dDial)" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="1.100" opacity=".85">${ticks}</g><path d="M73 27 55 55 45 45Z" fill="#FF4A3D"/><path d="M27 73 45 45l10 10Z" fill="#F4F6F8"/>`, grad('dDial', '#35C6F7', '#1D62E0')),
-      // Mail
       tile('dMail', '#3CCBFD', '#1B6CF0', `<rect x="17" y="29" width="66" height="43" rx="7" fill="url(#dEnv)" filter="drop-shadow(0 2px 2.5px rgba(0,30,90,.3))"/><path d="M19 33l27 22q4 3 8 0l27-22M19 69l22-20M81 69 59 49" fill="none" stroke="#8FAFD6" stroke-width="2"/>`, grad('dEnv', '#FFFFFF', '#DCE8F7')),
-      // Messages
       tile('dChat', '#6BF07A', '#14B83A', `<path d="M50 22c-19 0-34 11.5-34 26 0 8.500 5 15.500 13 20.500-.8 4.500-3.500 8-6.500 10.500 7 .2 12.500-2.200 16-5.200 3.600.8 7.500 1.200 11.500 1.200 19 0 34-12 34-27S69 22 50 22Z" fill="url(#dBub)" filter="drop-shadow(0 2px 2.5px rgba(0,60,20,.28))"/>`, grad('dBub', '#FFFFFF', '#E3F7E6')),
-      // Calendar
       tile('dCal', '#FFFFFF', '#ECECEF', `<text x="50" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#FF3B30" font-family="-apple-system,Helvetica">SAT</text><text x="50" y="76" text-anchor="middle" font-size="48" font-weight="300" fill="#1C1C1E" font-family="-apple-system,Helvetica">28</text>`),
-      // Notes
       tile('dNote', '#FFFFFF', '#F1EFE8', `<path d="M2 32V25C2 12 12 2 25 2h50c13 0 23 10 23 23v7Z" fill="url(#dHead)"/><path d="M2 32.600h96" stroke="#C99A12" stroke-opacity=".45" stroke-width="1.200"/><path d="M15 49h70M15 63h70M15 77h70" stroke="#D3D1CB" stroke-width="1.600"/><path d="M15 40h70" stroke="#B9B7B0" stroke-width="1.200" stroke-dasharray="1.5 4"/>`, grad('dHead', '#FFE070', '#F9BE1E')),
-      // Music
       tile('dMusic', '#FF6B81', '#F5213F', `<path d="M40 33.5 73 26.5a2.500 2.500 0 0 1 3 2.500v35.500c0 6-5.500 9.500-11 9.500s-9-3-9-7 3.500-7.500 9-8c2.200-.2 4 .1 5.500.6V40.500l-26 5.600V71c0 6-5.500 9.500-11 9.500s-9-3-9-7 3.500-7.500 9-8c2.200-.2 4 .1 5.500.6V37a3.600 3.600 0 0 1 4-3.500Z" fill="#fff" filter="drop-shadow(0 2px 2.5px rgba(90,0,20,.3))"/>`),
-      // Settings
       tile('dGear', '#E9EAEE', '#9A9DA6', `<g filter="drop-shadow(0 2px 2px rgba(0,0,0,.28))"><g fill="url(#dMetal)">${teeth(32, 39, 36, 3.6)}<circle cx="50" cy="50" r="33.500"/></g><circle cx="50" cy="50" r="27" fill="#C9CBD2"/><g fill="url(#dMetal)">${teeth(8, 27, 3, 6.5)}<circle cx="50" cy="50" r="10"/></g><circle cx="50" cy="50" r="4" fill="#C9CBD2"/></g>`, grad('dMetal', '#5D606A', '#2E3037')),
       '<b></b>',
-      // Bin
       `<i><svg viewBox="0 0 100 100"><defs>${grad('dBin', '#FDFDFE', '#C5C9D2')}</defs><path d="M23 24h54l-6.500 63a8 8 0 0 1-8 7h-25a8 8 0 0 1-8-7Z" fill="url(#dBin)" fill-opacity=".86" stroke="#8E929D" stroke-width="1.200"/><path d="${[31, 40.5, 50, 59.5, 69].map(x => `M${x} 33 ${50 + (x - 50) * .82} 85`).join('')}" stroke="#9EA3AE" stroke-width="2.200" stroke-linecap="round" opacity=".7"/><ellipse cx="50" cy="24" rx="29" ry="7" fill="#EEF0F3" stroke="#8E929D" stroke-width="1.400"/><ellipse cx="50" cy="24" rx="24" ry="4.600" fill="#8D929D" opacity=".55"/></svg></i>`,
     ].join('');
   }
@@ -56,17 +49,17 @@
   const original = { name: 'screenshot.png', size: scene.before, kind: 'photo' };
 
   const captions = [
-    ['Drag a file to the corner', 'Anything in your Decay folder is on the clock.'],
+    ['Save it into Decay', 'A download asks where to go. Point it at the folder that cleans itself.'],
     ['Pick how long it lives', 'Thirty minutes, a day, a week. You decide once.'],
-    ['Drop it on 1 day', 'Decay counts it down, right on your Mac.'],
+    ['It counts down quietly', 'The time left sits under every file, right in Finder.'],
     ['Gone, storage back', 'The file moved to the Trash. The space is yours again.'],
   ];
 
   const layouts = {
-    wide: { w: 1200, h: 700, finder: [70, 66, 800, 520], side: 176, columns: 5, others: 6, wheel: [985, 462], mascot: [1148, 644], card: [868, 372] },
-    tall: { w: 600, h: 800, finder: [20, 52, 560, 440], side: 160, columns: 3, others: 2, wheel: [380, 590], mascot: [540, 745], card: [270, 455] },
+    wide: { w: 1200, h: 700, finder: [70, 66, 800, 520], side: 176, columns: 5, safari: [290, 62, 620, 430], dlg: [330, 92, 540, 356], card: [868, 372] },
+    tall: { w: 600, h: 800, finder: [20, 52, 560, 440], side: 160, columns: 3, safari: [20, 52, 560, 440], dlg: [30, 78, 540, 356], card: [270, 455] },
   };
-  let layout, list, source;
+  let layout, list, source, wc, decayRowAt, saveAt, copyAt;
   const place = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; };
   const slot = i => {
     const width = layout.finder[2] - layout.side, step = (width - 24 - 104) / (layout.columns - 1);
@@ -83,12 +76,45 @@
     place(finder, layout.finder[0], layout.finder[1]);
     finder.style.width = layout.finder[2] + 'px'; finder.style.height = layout.finder[3] + 'px';
     finder.style.gridTemplateColumns = `${layout.side}px 1fr`;
-    // Every file carries its remaining time under its name; the dragged screenshot sits last.
     list = wide ? [...files, original] : [...files.slice(0, 6), original];
     source = list.indexOf(original);
     $('files').innerHTML = list.map((f, i) => { const [x, y] = slot(i); return `<div class="file" style="left:${x}px;top:${y}px"><div class="art">${art[f.kind]}</div><span>${f.name}</span><small>${f.size || ''}</small></div>`; }).join('');
-    place($('mascot'), layout.mascot[0] - 32, layout.mascot[1] - 32);
-    place($('wheel'), layout.wheel[0] - 175, layout.wheel[1] - 175);
+    wc = centre(source);
+    const [sx, sy, sw, sh] = layout.safari, [dx, dy, dw, dh] = layout.dlg;
+    const safari = $('safari');
+    place(safari, sx, sy); safari.style.width = sw + 'px'; safari.style.height = sh + 'px';
+    safari.innerHTML = `
+      <div class="stbar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <span class="urlpill">${line('M10 4h4v16h-4z M4 10h16v4H4z', 0) || ''}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>photos.example.com</span>
+        <span class="dlpill"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#D9D9DE" stroke-width="3"/><circle id="dlRing" cx="12" cy="12" r="9" fill="none" stroke="#0A6CF0" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55" transform="rotate(-90 12 12)"/></svg></span>
+      </div>
+      <div class="spage">
+        <div class="sphoto">${photo}</div>
+        <strong>screenshot.png</strong>
+        <small>2.4 MB · PNG image</small>
+        <span class="sbtn">Download</span>
+      </div>
+      <div class="dlpop"><i>${photo}</i><div><b>screenshot.png</b><span id="dlState">2.4 MB</span></div></div>`;
+    const dlg = $('saveas');
+    place(dlg, dx, dy); dlg.style.width = dw + 'px'; dlg.style.height = dh + 'px';
+    const row = (name, d, id) => `<span class="srow" ${id ? `id="${id}"` : ''}>${line(d, 15)}${name}</span>`;
+    dlg.innerHTML = `
+      <div class="sfield"><b>Save As:</b><span class="sinput">screenshot.png</span></div>
+      <div class="sfield"><b>Where:</b><span class="swhere">${line('M4 6h5l2 2h9v10H4z', 14)}Decay<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+      <div class="sloc">
+        <em>Favorites</em>
+        ${row('Recents', 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18')}
+        ${row('Desktop', 'M3 5h18v12H3zM9 21h6')}
+        ${row('Documents', 'M6 3h8l4 4v14H6z')}
+        ${row('Downloads', 'M12 7v9M8 12l4 4 4-4M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20')}
+        ${row('Decay', 'M7 4h10M7 20h10M8.5 4c0 5 7 5 7 8s-7 3-7 8M15.5 4c0 5-7 5-7 8s7 3 7 8', 'dlgDecay')}
+      </div>
+      <div class="sbtns"><span>Cancel</span><span class="go" id="dlgSave">Save</span></div>`;
+    decayRowAt = [dx + 120, dy + 262];
+    saveAt = [dx + dw - 62, dy + dh - 33];
+    copyAt = [layout.card[0] + 224, layout.card[1] + 201];
+    place($('wheel'), wc[0] - 175, wc[1] - 175);
     place($('progress'), layout.card[0], layout.card[1] + 66);
     place($('done'), layout.card[0], layout.card[1]);
     const at = (r, deg) => [175 + r * Math.cos(deg * Math.PI / 180), 175 - r * Math.sin(deg * Math.PI / 180)];
@@ -135,44 +161,67 @@
 
   function render(p) {
     const intro = ease(part(p, 0, .16)), t = part(p, .13, .97);
-    const k = { reach: [.02, .13], drag: [.15, .35], open: [.30, .43], aim: [.42, .54], drop: [.57, .66], work: [.66, .77], done: [.77, .85], click: [.90, .98] };
-    const from = centre(source), dot = layout.mascot, rest = [layout.w * .56, layout.h * .72];
+    const k = { dl: [0, .08], sheet: [.09, .14], toRow: [.15, .24], rowClick: [.24, .27], toSave: [.27, .31], saveClick: [.31, .34], swap: [.35, .43], land: [.42, .48], open: [.50, .58], aim: [.58, .64], pick: [.64, .68], close: [.67, .74], work: [.74, .83], done: [.83, .90], click: [.93, .985] };
+    const rest = [layout.w * .56, layout.h * .72];
     const angle = (90 - scene.pick * 45) * Math.PI / 180;
-    const target = [layout.wheel[0] + 125 * Math.cos(angle), layout.wheel[1] - 125 * Math.sin(angle)];
-    const copy = [layout.card[0] + 224, layout.card[1] + 201];
-    const reach = ease(part(t, ...k.reach)), drag = ease(part(t, ...k.drag)), open = part(t, ...k.open),
-      aim = ease(part(t, ...k.aim)), drop = ease(part(t, ...k.drop)), work = part(t, ...k.work),
-      done = ease(part(t, ...k.done)), click = part(t, ...k.click);
+    const target = [wc[0] + 125 * Math.cos(angle), wc[1] - 125 * Math.sin(angle)];
 
-    let at = arc(rest, from, reach, 40);
-    if (drag > 0) at = arc(from, [dot[0] - 6, dot[1] - 8], drag, 80);
-    if (aim > 0) at = arc([dot[0] - 6, dot[1] - 8], target, aim, 18);
-    if (done > 0) at = arc(target, [copy[0] + 26, copy[1] + 44], done, -10);
-    if (click > 0) at = between([copy[0] + 26, copy[1] + 44], copy, ease(part(click, 0, .5)));
-    place($('cursor'), at[0] - 2, at[1] - 2);
-    const ring = part(click, .45, .85);
-    $('ring').style.opacity = ring > 0 && ring < 1 ? 1 - ring : 0;
-    $('ring').style.transform = `scale(${.4 + ring})`;
+    // download ring fills while the file comes down
+    const dl = part(t, ...k.dl);
+    const ring56 = 56.55;
+    const dlRing = $('dlRing'); if (dlRing) dlRing.style.strokeDashoffset = ring56 * (1 - dl);
+    const dlState = $('dlState'); if (dlState) dlState.textContent = dl >= 1 ? '2.4 MB — done' : (dl * 2.4).toFixed(1) + ' MB of 2.4 MB';
 
-    const ghost = $('ghost');
-    if (!ghost.firstChild) ghost.innerHTML = art.photo;
-    const swallow = between([at[0] - 12, at[1] + 2], [layout.wheel[0] - 35, layout.wheel[1] - 50], drop);
-    place(ghost, ...(drop > 0 ? swallow : [at[0] - 12, at[1] + 2]));
-    ghost.style.opacity = part(t, k.drag[0], k.drag[0] + .02) * (drop < 1 ? .92 : 0);
-    ghost.style.transform = `scale(${1 - drop * .85}) rotate(${-7 + drop * 7}deg)`;
+    // the Save As sheet grows out of the toolbar, then folds away once saved
+    const sheetIn = part(t, ...k.sheet), sheetOut = part(t, k.saveClick[1], k.saveClick[1] + .05);
+    const sheetS = Math.max(0, sheetIn * (1 - sheetOut));
+    const dlg = $('saveas');
+    dlg.style.opacity = Math.min(1, sheetS * 2.5);
+    dlg.style.transform = `scaleY(${.2 + .8 * back(Math.min(1, sheetIn)) * (1 - sheetOut)}) translateY(${(1 - sheetIn) * -14 + sheetOut * -10}px)`;
+    dlg.style.visibility = sheetS > 0 ? 'visible' : 'hidden';
+    const rowPicked = t >= k.rowClick[0];
+    const dlgDecay = $('dlgDecay'); if (dlgDecay) dlgDecay.classList.toggle('on', rowPicked);
+    const dlgSave = $('dlgSave'); if (dlgSave) dlgSave.classList.toggle('pressed', t >= k.saveClick[0] && t < k.saveClick[1] + .02);
 
-    const closing = part(work, 0, .35), shown = open * (1 - closing);
-    const grow = open <= 0 ? .14 : Math.max(.14, back(open)) * (1 - closing * .85);
-    const shift = 1 - Math.min(1, grow), wheel = $('wheel');
-    wheel.style.opacity = Math.min(1, shown * 2.5);
-    wheel.style.transform = `translate(${(dot[0] - layout.wheel[0]) * shift}px,${(dot[1] - layout.wheel[1]) * shift}px) scale(${grow})`;
-    wheel.querySelectorAll('.slice').forEach((el, i) => el.classList.toggle('on', i === scene.pick && aim > .82 && closing < 1));
+    // the browser steps aside and the Decay folder comes forward
+    const out = part(t, ...k.swap);
+    const safari = $('safari');
+    safari.style.opacity = 1 - out;
+    safari.style.transform = `translateY(${-16 * out}px) scale(${1 - .04 * out})`;
+    safari.style.visibility = out >= 1 ? 'hidden' : '';
+    const finder = $('finder');
+    const fin = part(t, k.swap[0] + .02, k.swap[1] + .03);
+    finder.style.opacity = fin;
+    finder.style.transform = `scale(${.96 + .04 * fin})`;
+
+    // the saved file pops into the folder, and expires out of it at the end
+    const els = $('files').children;
+    const pop = back(part(t, ...k.land));
+    const done = ease(part(t, ...k.done));
+    const srcEl = els[source];
+    srcEl.style.opacity = part(t, k.land[0], k.land[0] + .03) * (1 - done);
+    srcEl.style.transform = `scale(${Math.max(.01, pop) * (1 - .25 * done)})`;
+    srcEl.classList.toggle('sel', t > k.aim[0] && t < k.work[0]);
+    const chip = srcEl.querySelector('small');
+    const picked = t >= k.pick[1];
+    const chipText = picked ? '1 day left' : original.size;
+    if (chip.textContent !== chipText) chip.textContent = chipText;
+    chip.classList.toggle('chip-on', picked);
+
+    // the folder's timer wheel opens on the new file
+    const open = part(t, ...k.open), closing = part(t, ...k.close);
+    const grow = open <= 0 ? 0 : Math.max(0, back(open)) * (1 - closing);
+    const wheel = $('wheel');
+    wheel.style.opacity = Math.min(1, open * 3) * (1 - closing);
+    wheel.style.transform = `scale(${grow})`;
+    wheel.style.visibility = grow > 0 ? 'visible' : 'hidden';
+    wheel.querySelectorAll('.slice').forEach((el, i) => el.classList.toggle('on', i === scene.pick && t >= k.pick[0] && t < k.close[0] + .04));
     const gulp = a => Math.abs(Math.sin(a));
-    icon($('hub'), 104, drop > .5 && closing < 1 ? gulp(t * 260) : 0);
-    icon($('mascot'), 64, work > 0 && done < 1 ? gulp(work * 14) : 0);
-    $('mascot').style.opacity = shown > .5 && done < .5 ? 0 : 1;
+    icon($('hub'), 104, t > k.pick[0] && t < k.close[1] ? gulp(t * 260) : 0);
 
-    show($('progress'), part(work, .2, .4) * (1 - part(done, 0, .35)));
+    // countdown, then gone
+    const work = part(t, ...k.work);
+    show($('progress'), part(work, .15, .4) * (1 - part(done, 0, .35)));
     icon($('progress').querySelector('.mface'), 60, gulp(work * 14));
     const left = 1 - part(work, .3, 1), mins = Math.max(1, Math.ceil(left * 24 * 60)), hh = Math.floor(mins / 60), mm = mins % 60;
     $('progName').textContent = original.name + ' · ' + (hh ? hh + 'h ' : '') + mm + 'm left';
@@ -181,16 +230,28 @@
     icon($('done').querySelector('.mface'), 60);
     $('doneName').textContent = scene.result;
     $('oldSize').textContent = scene.before; $('newSize').textContent = scene.after;
+    const click = part(t, ...k.click);
     $('copy').textContent = click > .55 ? 'Undone' : 'Undo';
     $('copy').classList.toggle('pressed', click > .55);
 
-    // The expired file fades out of the folder; nothing new appears in its place.
-    const els = $('files').children;
-    els[source].classList.toggle('sel', reach > .95 && done < .5);
-    els[source].style.opacity = 1 - done;
-    els[source].style.transform = `scale(${1 - .25 * done})`;
+    // the cursor: Decay row → Save → the file → the 1 day slice → Undo
+    let at = rest;
+    const toRow = ease(part(t, ...k.toRow)), toSave = ease(part(t, ...k.toSave)),
+      toFile = ease(part(t, k.swap[0], k.open[0])), aim = ease(part(t, ...k.aim)),
+      toUndo = ease(part(t, ...k.done)), clickMove = ease(part(click, 0, .5));
+    if (toRow > 0) at = arc(rest, decayRowAt, toRow, 30);
+    if (toSave > 0) at = arc(decayRowAt, saveAt, toSave, 24);
+    if (toFile > 0) at = arc(saveAt, wc, toFile, 60);
+    if (aim > 0) at = arc(wc, target, aim, 18);
+    if (toUndo > 0) at = arc(target, [copyAt[0] + 26, copyAt[1] + 44], toUndo, -10);
+    if (click > 0) at = between([copyAt[0] + 26, copyAt[1] + 44], copyAt, clickMove);
+    place($('cursor'), at[0] - 2, at[1] - 2);
+    const press = (a, b) => t > a && t < b ? Math.sin((t - a) / (b - a) * Math.PI) : 0;
+    const ring = Math.max(press(...k.rowClick), press(...k.saveClick), press(...k.pick), press(part(k.click, .45), k.click[1]));
+    $('ring').style.opacity = ring > 0 && ring < 1 ? 1 - ring : 0;
+    $('ring').style.transform = `scale(${.4 + ring})`;
 
-    const step = t >= k.done[0] ? 3 : t >= k.aim[0] ? 2 : t >= k.open[0] + .02 ? 1 : 0;
+    const step = t >= k.done[0] ? 3 : t >= k.work[0] ? 2 : t >= k.open[0] + .02 ? 1 : 0;
     if ($('capTitle').textContent !== captions[step][0]) { $('capTitle').textContent = captions[step][0]; $('capText').textContent = captions[step][1]; }
     frame(intro);
   }
