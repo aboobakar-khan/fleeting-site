@@ -47,6 +47,7 @@
   const captions = [
     ['Save it into Decay', 'A download asks where to go. Point it at the folder that cleans itself.'],
     ['Pick how long it lives', 'Right there on the spot. No Finder, no settings.'],
+    ['Set, and certain', 'No reminders, no chores. It deletes itself when the time comes.'],
     ['It counts down quietly', 'The file knows its time. You get to forget about it.'],
     ['Gone, storage back', 'The file moved to the Trash. The space is yours again.'],
   ];
@@ -110,6 +111,7 @@
     saveAt = [dx + dw - 62, dy + dh - 33];
     copyAt = [layout.card[0] + 224, layout.card[1] + 201];
     place($('wheel'), sc[0] - 175, sc[1] - 175);
+    place($('confirm'), sc[0] - 156, sc[1] - 96);
     place($('progress'), layout.card[0], layout.card[1] + 66);
     place($('done'), layout.card[0], layout.card[1]);
     const at = (r, deg) => [175 + r * Math.cos(deg * Math.PI / 180), 175 - r * Math.sin(deg * Math.PI / 180)];
@@ -156,7 +158,7 @@
 
   function render(p) {
     const intro = ease(part(p, 0, .16)), t = part(p, .13, .97);
-    const k = { dl: [0, .08], sheet: [.09, .14], toRow: [.15, .24], rowClick: [.24, .27], toSave: [.27, .31], saveClick: [.31, .34], sheetClose: [.34, .39], open: [.40, .49], aim: [.46, .57], pick: [.57, .61], close: [.60, .67], work: [.68, .78], done: [.80, .88], click: [.93, .985] };
+    const k = { dl: [0, .08], sheet: [.09, .14], toRow: [.15, .24], rowClick: [.24, .27], toSave: [.27, .31], saveClick: [.31, .34], sheetClose: [.34, .39], open: [.40, .49], aim: [.46, .57], pick: [.57, .61], close: [.60, .66], confirm: [.67, .77], work: [.76, .85], done: [.87, .94] };
     const rest = [layout.w * .56, layout.h * .72];
     const angle = (90 - scene.pick * 45) * Math.PI / 180;
     const target = [sc[0] + 125 * Math.cos(angle), sc[1] - 125 * Math.sin(angle)];
@@ -187,7 +189,15 @@
     wheel.querySelectorAll('.slice').forEach((el, i) => el.classList.toggle('on', i === scene.pick && t >= k.pick[0] && t < k.close[0] + .04));
     const gulp = a => Math.abs(Math.sin(a));
     icon($('hub'), 104, t > k.pick[0] && t < k.close[1] ? gulp(t * 260) : 0);
-    const sdim = $('sdim'); if (sdim) sdim.style.opacity = Math.min(1, open * 2) * (1 - closing) * .5;
+    const sdim = $('sdim');
+
+    // right after the pick, a confirmation where the wheel was: this file will decay automatically
+    const confirmIn = part(t, k.confirm[0], k.confirm[0] + .035), confirmOut = part(t, k.confirm[1] - .03, k.confirm[1]);
+    const confirmCard = $('confirm');
+    show(confirmCard, confirmIn * (1 - confirmOut));
+    icon(confirmCard.querySelector('.mface'), 60);
+    $('confirmText').innerHTML = `<b>${original.name}</b> will decay automatically after <b>${scene.wheel[scene.pick][0]}</b>.`;
+    if (sdim) sdim.style.opacity = Math.min(1, open * 2) * (1 - closing) * (1 - confirmOut) * .5;
 
     // countdown, then gone
     const work = part(t, ...k.work);
@@ -201,27 +211,21 @@
     icon($('done').querySelector('.mface'), 60);
     $('doneName').textContent = scene.result;
     $('oldSize').textContent = scene.before; $('newSize').textContent = scene.after;
-    const click = part(t, ...k.click);
-    $('copy').textContent = click > .55 ? 'Undone' : 'Undo';
-    $('copy').classList.toggle('pressed', click > .55);
-
-    // the cursor: Decay row → Save → the 1 day slice → Undo
+    // the cursor: Decay row → Save → the 1 day slice, then it bows out
     let at = rest;
     const toRow = ease(part(t, ...k.toRow)), toSave = ease(part(t, ...k.toSave)),
-      aim = ease(part(t, ...k.aim)), toUndo = ease(part(t, ...k.done)),
-      clickMove = ease(part(click, 0, .5));
+      aim = ease(part(t, ...k.aim));
     if (toRow > 0) at = arc(rest, decayRowAt, toRow, 30);
     if (toSave > 0) at = arc(decayRowAt, saveAt, toSave, 24);
     if (aim > 0) at = arc(saveAt, target, aim, 60);
-    if (toUndo > 0) at = arc(target, [copyAt[0] + 26, copyAt[1] + 44], toUndo, -10);
-    if (click > 0) at = between([copyAt[0] + 26, copyAt[1] + 44], copyAt, clickMove);
     place($('cursor'), at[0] - 2, at[1] - 2);
+    $('cursor').style.opacity = 1 - part(t, k.pick[1] + .01, k.confirm[0]);
     const press = (a, b) => t > a && t < b ? Math.sin((t - a) / (b - a) * Math.PI) : 0;
-    const ring = Math.max(press(...k.rowClick), press(...k.saveClick), press(...k.pick), press(part(k.click, .45), k.click[1]));
+    const ring = Math.max(press(...k.rowClick), press(...k.saveClick), press(...k.pick));
     $('ring').style.opacity = ring > 0 && ring < 1 ? 1 - ring : 0;
     $('ring').style.transform = `scale(${.4 + ring})`;
 
-    const step = t >= k.done[0] ? 3 : t >= k.work[0] ? 2 : t >= k.open[0] + .02 ? 1 : 0;
+    const step = t >= k.done[0] ? 4 : t >= k.work[0] ? 3 : t >= k.confirm[0] ? 2 : t >= k.open[0] + .02 ? 1 : 0;
     if ($('capTitle').textContent !== captions[step][0]) { $('capTitle').textContent = captions[step][0]; $('capText').textContent = captions[step][1]; }
     frame(intro);
   }
