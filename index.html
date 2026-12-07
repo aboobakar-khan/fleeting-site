@@ -69,16 +69,16 @@
 
   <section class="section" id="features">
     <h2>Small app. Strong opinions.</h2>
-    <p class="sub">Your files are temporary by default now. The folder stays empty, so your head does too.</p>
+    <p class="sub">Decay treats every download as temporary until you say otherwise. The folder stays empty, so your head does too.</p>
     <!-- The gliding highlight is ported from the "Highlight Grid" of Vengeance UI (MIT). -->
     <div class="hgrid">
       <div class="highlight" aria-hidden="true"><i data-sky="timer" style="background-image:url(assets/sky/timer.jpg)"></i><i data-sky="trash" style="background-image:url(assets/sky/trash.jpg)"></i><i data-sky="pin" style="background-image:url(assets/sky/pin.jpg)"></i><i data-sky="lock" style="background-image:url(assets/sky/lock.jpg)"></i><i data-sky="menubar" style="background-image:url(assets/sky/menubar.jpg)"></i><i data-sky="native" style="background-image:url(assets/sky/native.jpg)"></i></div>
-      <div class="cell" tabindex="0" data-sky="timer"><h3>A timer on every file</h3><strong>30 min · 1 day · 1 week</strong><p>Set one default for the folder, or a different lifetime for any file</p></div>
-      <div class="cell" tabindex="0" data-sky="trash"><h3>Gone, but not forever</h3><p>Expired files move to the Trash, not the void. Nothing is destroyed until you empty it yourself</p></div>
-      <div class="cell" tabindex="0" data-sky="pin"><h3>Pin what matters</h3><strong>Freeze the clock</strong><p>One click and a file stays as long as you want. Everything else plays by the rules</p></div>
-      <div class="cell" tabindex="0" data-sky="lock"><h3>Private by design</h3><strong>No cloud · no account</strong><p>Decay watches one folder on your Mac and never sends a byte anywhere</p></div>
-      <div class="cell" tabindex="0" data-sky="menubar"><h3>Lives in the menu bar</h3><strong>One glance away</strong><p>See what's expiring soon, add time, or pause the whole folder for a week of travel</p></div>
-      <div class="cell" tabindex="0" data-sky="native"><h3>Native and light</h3><strong>Built for macOS</strong><p>Starts at login and sips battery. No dock icon unless you want one</p></div>
+      <div class="cell" tabindex="0" data-sky="timer"><h3>A timer on every file</h3><strong>30 min · 1 day · 1 week</strong><p>One default for the folder. A different lifetime for any file, in two clicks</p></div>
+      <div class="cell" tabindex="0" data-sky="trash"><h3>Gone, but not gone-gone</h3><p>Expired files go to the Trash, not the void. Nothing is truly destroyed until you empty it yourself</p></div>
+      <div class="cell" tabindex="0" data-sky="pin"><h3>Pin what matters</h3><strong>Freeze the clock</strong><p>Pin a file and it ignores every rule. The rest of the folder keeps its manners</p></div>
+      <div class="cell" tabindex="0" data-sky="lock"><h3>Private by design</h3><strong>No cloud · no account</strong><p>One folder, on your Mac. No server, no sync, no telemetry. It works with the Wi-Fi off</p></div>
+      <div class="cell" tabindex="0" data-sky="menubar"><h3>Lives in the menu bar</h3><strong>One glance away</strong><p>See what expires next, stretch a timer, or pause the whole folder while you travel</p></div>
+      <div class="cell" tabindex="0" data-sky="native"><h3>Native and light</h3><strong>Built for macOS</strong><p>Starts at login, sips battery, and stays out of the Dock unless you invite it</p></div>
     </div>
   </section>
 
@@ -93,7 +93,7 @@
         <h3>1 Mac</h3>
         <p class="amount"><b>$4.9</b><span>one-time</span></p>
         <p class="per">For your own Mac, forever.</p>
-        <ul><li>Use it on your Mac, forever</li><li>All future updates included</li><li>No subscription, no account</li><li>Works fully offline on your Mac</li></ul>
+        <ul><li>Yours forever, every update included</li><li>No subscription, no account, no sign-in</li><li>Works fully offline on your Mac</li><li>Deletes its first file in under a minute</li></ul>
         <a class="cta" href="#price">Buy for $4.9</a>
       </article>
     </div>
@@ -115,28 +115,32 @@
   </section>
 
   <section class="section faq" id="faq">
-    <h2>Decay FAQs</h2>
+    <h2>Fair questions.</h2>
     <!-- Animation ported from the "FAQ Accordion" of Vengeance UI (MIT). -->
     <ul>
       <li>
-        <button type="button" aria-expanded="false" aria-controls="faq1"><i aria-hidden="true"></i><span>Is it a subscription?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq1"><div><p>No. You pay once and get all future updates.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="faq1"><i aria-hidden="true"></i><span>What is Decay, exactly?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq1"><div><p>A folder on your Mac that empties itself. Anything you save into it gets a timer, and when the time runs out the file leaves on its own. You never clean your Downloads again.</p></div></div>
       </li>
       <li>
-        <button type="button" aria-expanded="false" aria-controls="faq2"><i aria-hidden="true"></i><span>Are my files uploaded anywhere?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq2"><div><p><b>No, never.</b> Decay has no server and no account. It watches one folder on your Mac and works with the internet off. Your files are never sent anywhere — they only ever move to your own Trash.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="faq2"><i aria-hidden="true"></i><span>Why would I want my files to disappear?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq2"><div><p>Because most of what lands on your Mac was only ever temporary: screenshots, installers, a PDF for one form. You were never going to sort it. Decay lets it leave on schedule, so the folder stays empty and your head stays clear.</p></div></div>
       </li>
       <li>
-        <button type="button" aria-expanded="false" aria-controls="faq3"><i aria-hidden="true"></i><span>What happens when the time runs out?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq3"><div><p>The file moves to your Trash. Nothing is permanently destroyed until you empty the Trash yourself, so a wrong timer is never a lost file.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="faq3"><i aria-hidden="true"></i><span>What happens when a file expires?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq3"><div><p>It moves to your Trash. Nothing is permanently destroyed until you empty the Trash yourself, so a timer set too short is an annoyance, never a lost file.</p></div></div>
       </li>
       <li>
-        <button type="button" aria-expanded="false" aria-controls="faq4"><i aria-hidden="true"></i><span>Can I keep one file longer than the rest?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq4"><div><p>Yes. Give any file its own timer, or pin it and it stays forever. The folder default applies to everything else.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="faq4"><i aria-hidden="true"></i><span>Is my data safe? Does anything leave my Mac?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq4"><div><p><b>No, never.</b> Decay has no server, no account and no internet connection at all. It watches one folder and works with the Wi-Fi off. Your files only ever move to your own Trash.</p></div></div>
       </li>
       <li>
-        <button type="button" aria-expanded="false" aria-controls="faq5"><i aria-hidden="true"></i><span>Which Macs does it work on?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq5"><div><p>Any Mac running macOS 14 or later, Apple Silicon or Intel.</p></div></div>
+        <button type="button" aria-expanded="false" aria-controls="faq5"><i aria-hidden="true"></i><span>What about files I want to keep?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq5"><div><p>Pin them, and they stay forever. Or give one file its own longer timer. The folder's default only applies to everything else.</p></div></div>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false" aria-controls="faq6"><i aria-hidden="true"></i><span>What do I get for $4.9?</span><em aria-hidden="true"></em></button>
+        <div class="answer" id="faq6"><div><p>The app, on your Mac, forever, with every future update. One payment, no subscription, no account. It runs on any Mac with macOS 14 or later, and there's a 30-day refund if it's not for you.</p></div></div>
       </li>
     </ul>
     <noscript><style>.faq .answer{grid-template-rows:1fr!important;visibility:visible!important}</style></noscript>
