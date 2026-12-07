@@ -124,7 +124,7 @@
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="faq2"><i aria-hidden="true"></i><span>Why would I want my files to disappear?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq2"><div><p>Because most of what lands on your Mac was only ever temporary: screenshots, installers, a PDF for one form. You were never going to sort it. Decay lets it leave on schedule, so the folder stays empty and your head stays clear.</p></div></div>
+        <div class="answer" id="faq2"><div><p>Because most of what we download was only ever temporary: files and images you needed for a moment and never meant to save. Decay lets them leave on schedule, so the folder stays empty and your head stays clear.</p></div></div>
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="faq3"><i aria-hidden="true"></i><span>What happens when a file expires?</span><em aria-hidden="true"></em></button>
@@ -150,21 +150,22 @@
 <!-- The launch video: a small card in the bottom-right corner that opens into a modal. -->
 <aside class="peek">
   <div class="pointer" aria-hidden="true">
-    <span>video here</span>
+    <span>the 32-second tour</span>
     <svg width="56" height="46" viewBox="0 0 56 46" fill="none" stroke="#111113" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 12C26 3 44 14 44 38" stroke-dasharray="1 5"/>
       <path d="M38 33 44 40 49 32.500"/>
     </svg>
   </div>
-  <button type="button" class="thumbcard" id="openVideo" aria-haspopup="dialog" aria-label="Watch the Decay video">
-    <span class="screen"><img src="assets/video/poster.jpg" alt="Preview of the Decay video: a file expiring on a Mac" width="1920" height="1080"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5Z"/></svg></i></span>
+  <button type="button" class="thumbcard" id="openVideo" aria-haspopup="dialog" aria-label="Watch the Decay tour video">
+    <span class="screen"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080" tabindex="-1"><source src="assets/video/decay.webm" type="video/webm"><source src="assets/video/decay.mp4" type="video/mp4"></video></span>
   </button>
 </aside>
 <dialog class="theatre" id="theatre" aria-label="Decay video">
   <div class="frame">
     <button type="button" class="close" aria-label="Close the video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     <div class="screen">
-      <video id="launch" controls playsinline preload="none" poster="assets/video/poster.jpg" width="1920" height="1080">
+      <video id="launch" controls playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080">
+        <source src="assets/video/decay.webm" type="video/webm">
         <source src="assets/video/decay.mp4" type="video/mp4">
       </video>
     </div>
