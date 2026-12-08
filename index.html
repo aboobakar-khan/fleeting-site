@@ -23,7 +23,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Decay","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":[{"@type":"Offer","price":"4.90","priceCurrency":"USD","name":"1 Mac"}],"description":"A folder on your Mac that empties itself. Files inside expire after the time you give them and move to the Trash."}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it a subscription?","acceptedAnswer":{"@type":"Answer","text":"Only if you want one. Lifetime is a single $4.9 payment with all future updates; there is also an optional $3 monthly plan."}},{"@type":"Question","name":"Are my files uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No, never. Decay has no server and no account. Everything happens on your Mac."}},{"@type":"Question","name":"What happens when the time runs out?","acceptedAnswer":{"@type":"Answer","text":"The file moves to your Trash. Nothing is permanently destroyed until you empty the Trash yourself."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it a subscription?","acceptedAnswer":{"@type":"Answer","text":"Only if you want one. Lifetime is a single $4.9 payment with all future updates; there is also an optional $3 monthly plan."}},{"@type":"Question","name":"Are my files uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No, never. Decay has no server and no account. Everything happens on your Mac."}},{"@type":"Question","name":"What happens when the time runs out?","acceptedAnswer":{"@type":"Answer","text":"The file is permanently deleted, bypassing the Trash. There is no undo, so pin anything you might want back."}}]}
 </script>
 </head>
 <body>
@@ -74,7 +74,7 @@
     <div class="hgrid">
       <div class="highlight" aria-hidden="true"><i data-sky="timer" style="background-image:url(assets/sky/timer.jpg)"></i><i data-sky="trash" style="background-image:url(assets/sky/trash.jpg)"></i><i data-sky="pin" style="background-image:url(assets/sky/pin.jpg)"></i><i data-sky="lock" style="background-image:url(assets/sky/lock.jpg)"></i><i data-sky="menubar" style="background-image:url(assets/sky/menubar.jpg)"></i><i data-sky="native" style="background-image:url(assets/sky/native.jpg)"></i></div>
       <div class="cell" tabindex="0" data-sky="timer"><h3>A timer on every file</h3><strong>30 min · 1 day · 1 week</strong><p>One default for the folder. A different lifetime for any file, in two clicks</p></div>
-      <div class="cell" tabindex="0" data-sky="trash"><h3>Gone, but not gone-gone</h3><p>Expired files go to the Trash, not the void. Nothing is truly destroyed until you empty it yourself</p></div>
+      <div class="cell" tabindex="0" data-sky="trash"><h3>Gone for good</h3><p>Expired files are permanently deleted, bypassing the Trash. No undo, no archive. Pin anything you might want back</p></div>
       <div class="cell" tabindex="0" data-sky="pin"><h3>Pin what matters</h3><strong>Freeze the clock</strong><p>Pin a file and it ignores every rule. The rest of the folder keeps its manners</p></div>
       <div class="cell" tabindex="0" data-sky="lock"><h3>Private by design</h3><strong>No cloud · no account</strong><p>One folder, on your Mac. No server, no sync, no telemetry. It works with the Wi-Fi off</p></div>
       <div class="cell" tabindex="0" data-sky="menubar"><h3>Lives in the menu bar</h3><strong>One glance away</strong><p>See what expires next, stretch a timer, or pause the whole folder while you travel</p></div>
@@ -119,7 +119,7 @@
       <li><span>Nothing to sort, ever</span></li>
       <li><span>Folder stays empty</span></li>
       <li><span>Gone on your schedule</span></li>
-      <li><span>Trash as safety net</span></li>
+      <li><span>Pause everything anytime</span></li>
       <li><span>Pin what you keep</span></li>
     </ul>
   </section>
@@ -138,7 +138,7 @@
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="faq3"><i aria-hidden="true"></i><span>What happens when a file expires?</span><em aria-hidden="true"></em></button>
-        <div class="answer" id="faq3"><div><p>It moves to your Trash. Nothing is permanently destroyed until you empty the Trash yourself, so a timer set too short is an annoyance, never a lost file.</p></div></div>
+        <div class="answer" id="faq3"><div><p>It is permanently deleted on the spot, bypassing the Trash. There is no undo, so a timer you mean matters: pin anything you might want back, or give one file a longer timer.</p></div></div>
       </li>
       <li>
         <button type="button" aria-expanded="false" aria-controls="faq4"><i aria-hidden="true"></i><span>Is my data safe? Does anything leave my Mac?</span><em aria-hidden="true"></em></button>
