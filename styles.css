@@ -78,7 +78,7 @@ footer{max-width:980px;margin:96px auto 0;padding:26px 20px 44px;border-top:1px 
 
 /* ---------- end card: the video's closing view as the page's last section ---------- */
 .endcard{position:relative;margin-top:110px;padding:130px 20px 0;text-align:center;overflow:hidden}
-.endcard::before{content:"";position:absolute;inset:-5%;background:url(assets/sky/native.jpg) center 32%/cover no-repeat;animation:enddrift 46s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 90px,#000 180px);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 90px,#000 180px)}
+.endcard::before{content:"";position:absolute;inset:-5%;background:url(assets/sky/native.jpg) center 32%/cover no-repeat;animation:enddrift 46s ease-in-out infinite alternate;-webkit-mask-image:radial-gradient(115% 760px at 50% 620px,#000 63%,transparent 85%);mask-image:radial-gradient(115% 760px at 50% 620px,#000 63%,transparent 85%)}
 .endcard-in{position:relative;display:flex;flex-direction:column;align-items:center}
 .endcard-in>img{width:104px;height:104px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.25))}
 .endcard h2{font-size:clamp(48px,7vw,84px);font-weight:700;letter-spacing:-.04em;color:#1C1F2A;margin-top:20px}
