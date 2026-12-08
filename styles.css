@@ -192,7 +192,7 @@ html:has(.theatre[open]){overflow:hidden}
   .theatre{width:calc(100vw - 16px)}.theatre .frame{padding:46px 8px 14px;border-radius:18px}.theatre .screen{border-radius:10px}}
 @media (prefers-reduced-motion:reduce){.theatre[open]{animation:none}.thumbcard{transition:none}}
 
-.guides{max-width:768px}.guides ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:32px}.guides a{display:block;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}.guides a:hover{color:var(--ink)}@media (max-width:640px){.guides ul{grid-template-columns:1fr}}
+
 .doc a{text-decoration:underline;text-underline-offset:3px}
 .doc ol{padding-left:20px}.doc .date+.note{margin:0 0 20px}
 
