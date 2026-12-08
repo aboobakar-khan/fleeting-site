@@ -259,3 +259,5 @@ html:has(.theatre[open]){overflow:hidden}
 .saveas .sbtns .go{background:#0A6CF0;border-color:#0A6CF0;color:#fff}
 .saveas .sbtns .go.pressed{filter:brightness(.8)}
 .file small.chip-on{color:#FF4D1F;font-weight:700}
+.guides span{display:block;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}
+.guides{max-width:768px}.guides ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:32px}.guides a{display:block;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}.guides a:hover{color:var(--ink)}@media (max-width:640px){.guides ul{grid-template-columns:1fr}}
