@@ -214,7 +214,6 @@ html:has(.theatre[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.early em,.early-bar i.on{animation:none}}
 
 /* Decay additions */
-.guides span{display:block;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--soft)}
 .plans.single{grid-template-columns:1fr;max-width:400px}
 .rise{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rise.in{opacity:1;transform:none}
